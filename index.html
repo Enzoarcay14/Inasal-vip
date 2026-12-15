@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canadian ETF tracker · inasal.vip</title>
+<meta name="description" content="A tracker of popular Canadian ETFs: fees, returns, yields, monthly fund flows and grades, refreshed three times a day.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<style>
+:root {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --fg: #1f1e1b; --fg-muted: #6b6a66; --bg: #faf9f5; --panel: #ffffff; --line: #e6e3da;
+  --ok: #2f7d55; --bad: #c4453c; --warn: #c98a1b; --chart-axis: #b9b5aa;
+  --popover: #ffffff; --shadow: 0 4px 14px rgba(0,0,0,.12);
+  --fs-title: 2rem; --fs-heading: 1.25rem; --fs-body: 1rem; --fs-caption: .85rem;
+  --gap-xs: 4px; --gap-sm: 8px; --gap-md: 16px; --gap-xl: 40px;
+  --pad-xs: 4px; --pad-sm: 8px; --pad-md: 12px; --pad-lg: 18px; --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #ecebe6; --fg-muted: #a3a19a; --bg: #1c1b19; --panel: #262522; --line: #3a3934; --chart-axis: #5a5852; --popover: #2f2e2a; --ok: #5cbf8a; --bad: #e0675d; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); }
+main { max-width: 1200px; margin: 0 auto; padding: 32px 20px 60px; }
+.etf { font-family: var(--font-sans); color: var(--fg); display: flex; flex-direction: column; gap: var(--gap-xl); }
+.etf h1 { font-family: var(--font-serif); font-weight: 400; font-size: var(--fs-title); margin: 0; }
+.etf h2 { font-size: var(--fs-heading); font-weight: 600; margin: 0 0 var(--gap-sm); }
+.etf h3 { font-size: var(--fs-body); font-weight: 600; margin: 0 0 var(--gap-sm); }
+.etf p { margin: 0; line-height: 1.5; }
+.etf .muted { color: var(--fg-muted); font-size: var(--fs-caption); }
+.etf .lede { max-width: 70ch; margin-top: var(--gap-sm); }
+.etf .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--gap-md); }
+.etf .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--pad-lg); min-width: 0; }
+.etf .kpi .v { font-family: var(--font-serif); font-size: var(--fs-title); font-variant-numeric: tabular-nums; display: block; margin: var(--gap-xs) 0; }
+.etf .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--gap-md); }
+.etf .chart { position: relative; min-height: 160px; }
+.etf .chart svg { display: block; width: 100%; }
+.etf .chart text { fill: var(--fg-muted); font-size: var(--fs-caption); font-family: var(--font-sans); }
+.etf .chart .lbl { fill: var(--fg); }
+.etf .tip { position: absolute; pointer-events: none; background: var(--popover); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: var(--radius); padding: var(--pad-xs) var(--pad-sm); font-size: var(--fs-caption); white-space: nowrap; z-index: 2; }
+.etf .tablewrap { overflow-x: auto; }
+.etf table { border-collapse: collapse; width: 100%; font-size: var(--fs-caption); font-variant-numeric: tabular-nums; }
+.etf th, .etf td { text-align: left; padding: var(--pad-xs) var(--pad-sm); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.etf th { font-weight: 600; color: var(--fg-muted); position: sticky; top: 0; background: var(--panel); }
+.etf th.num, .etf td.num { text-align: right; }
+.etf td.wrap { white-space: normal; min-width: 180px; }
+.etf th.sortable { cursor: pointer; }
+.etf th.sortable:hover { color: var(--fg); }
+.etf .bar-row { display: flex; flex-wrap: wrap; gap: var(--gap-md); align-items: center; margin-bottom: var(--gap-md); }
+.etf select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+.etf .analysis { max-width: 75ch; }
+.etf .summary b { font-weight: 600; }
+.etf .err { color: var(--bad); font-size: var(--fs-caption); }
+.etf details summary { cursor: pointer; font-weight: 600; }
+.etf details p, .etf details ul { margin-top: var(--gap-sm); font-size: var(--fs-caption); color: var(--fg-muted); line-height: 1.5; }
+.etf .pick-head { display: flex; align-items: baseline; gap: var(--gap-md); margin: var(--gap-xs) 0; }
+.etf .pick-grade { font-family: var(--font-serif); font-size: var(--fs-title); color: var(--ok); min-width: 2ch; }
+.etf .pick-ticker { font-size: var(--fs-heading); font-weight: 600; }
+.etf .pick p + p { margin-top: var(--gap-xs); }
+.etf .disclaimer { border-left: 3px solid var(--warn); padding-left: var(--pad-md); }
+.dash-skeleton { opacity: .4; }
+footer { margin-top: 48px; font-family: var(--font-sans); }
+</style>
+</head>
+<body>
+<main>
+<div class="etf">
+  <header id="top">
+    <h1>Canadian ETF tracker</h1>
+    <p class="lede">Canadian ETFs took in C$<b data-draw="lede-nov" class="dash-skeleton">—</b> billion of new money in November and C$<b data-draw="lede-ytd" class="dash-skeleton">—</b> billion so far in 2026. <span data-draw="lede-cat" class="dash-skeleton">—</span> funds drew the most, and <b data-draw="lede-etf" class="dash-skeleton">—</b> was the single biggest winner.</p>
+    <p class="muted" style="margin-top: var(--gap-xs)">Fund data snapshot from late Sep to mid Dec 2026; each fund shows its own as-of date. Flows from CIBC data reported Dec 4, 2026. Data last refreshed: <span id="updated-at">—</span>.</p>
+  </header>
+
+  <section id="top-picks">
+    <h2>Top 3 ETFs of the month</h2>
+    <p class="muted" style="margin-bottom: var(--gap-md)">The highest-graded fund from each of the three best-scoring groups, so the picks aren't three copies of the same index.</p>
+    <div class="grid3">
+      <div class="card pick">
+        <span class="muted">#1</span>
+        <div class="pick-head"><span class="pick-grade" data-draw="pick-grade" data-pick="1">—</span><span class="pick-ticker" data-draw="pick-ticker" data-pick="1">—</span></div>
+        <p data-draw="pick-name" data-pick="1">—</p>
+        <p class="muted" data-draw="pick-why" data-pick="1">—</p>
+      </div>
+      <div class="card pick">
+        <span class="muted">#2</span>
+        <div class="pick-head"><span class="pick-grade" data-draw="pick-grade" data-pick="2">—</span><span class="pick-ticker" data-draw="pick-ticker" data-pick="2">—</span></div>
+        <p data-draw="pick-name" data-pick="2">—</p>
+        <p class="muted" data-draw="pick-why" data-pick="2">—</p>
+      </div>
+      <div class="card pick">
+        <span class="muted">#3</span>
+        <div class="pick-head"><span class="pick-grade" data-draw="pick-grade" data-pick="3">—</span><span class="pick-ticker" data-draw="pick-ticker" data-pick="3">—</span></div>
+        <p data-draw="pick-name" data-pick="3">—</p>
+        <p class="muted" data-draw="pick-why" data-pick="3">—</p>
+      </div>
+    </div>
+    <details style="margin-top: var(--gap-sm)">
+      <summary>How the grades work</summary>
+      <p>Each ETF on this page gets a score out of 100: 30% low fee (MER compared with the other funds here), 30% 1-year total return (compared with the others), 25% diversification (all-in-one funds score highest, then broad international, US and Canadian index funds, bonds, dividend, cash, covered call, and single sectors lowest), and 15% last month's net inflows (only funds in the month's top-inflow list get credit). Grades: A+ 85 and up, A 78, A- 72, B+ 66, B 60, B- 54, C+ 48, C below that. The grade is a simple screen for quality and cost, not a forecast or a confidence level, and returns are measured on different dates for different funds. Not financial advice.</p>
+    </details>
+  </section>
+
+  <section id="kpis" class="kpis" aria-label="Market at a glance">
+    <div class="card kpi"><span class="muted">Net inflows, November 2026</span><span class="v">C$<span data-draw="k-nov" class="dash-skeleton">—</span>B</span><span class="muted">All Canadian-listed ETFs</span></div>
+    <div class="card kpi"><span class="muted">Net inflows, 2026 to Nov 30</span><span class="v">C$<span data-draw="k-ytd" class="dash-skeleton">—</span>B</span><span class="muted">Year to date</span></div>
+    <div class="card kpi"><span class="muted">ETFs listed in Canada</span><span class="v" data-draw="k-funds">—</span><span class="muted">From <span data-draw="k-prov">—</span> providers</span></div>
+    <div class="card kpi"><span class="muted">New ETFs launched in 2026</span><span class="v" data-draw="k-new">—</span><span class="muted">To Nov 30</span></div>
+  </section>
+
+  <section id="update">
+    <h2>November update</h2>
+    <div class="grid3">
+      <div class="card">
+        <h3>Net flows by asset class (C$ billions)</h3>
+        <div class="chart" data-draw="c-flowcat"></div>
+        <p class="muted">Investors moved out of money market funds and into stocks.</p>
+      </div>
+      <div class="card">
+        <h3>Biggest inflows by fund (C$ billions)</h3>
+        <div class="chart" data-draw="c-flowtop"></div>
+        <p class="muted">All-in-one and broad index funds led; DXBB and DXO are active bond funds.</p>
+      </div>
+      <div class="card">
+        <h3>Sector moves in November (NAV change, %)</h3>
+        <div class="chart" data-draw="c-moves"></div>
+        <p class="muted">Defensive sectors and gold rose while banks and energy pulled back after a strong year.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="groups">
+    <h2>How the groups compare</h2>
+    <p class="muted" style="margin-bottom: var(--gap-sm)">Simple averages across the funds tracked in each group. MER is the annual fee; yield is the trailing 12-month distribution yield; 1-yr return includes distributions.</p>
+    <div class="card tablewrap">
+      <table>
+        <thead><tr>
+          <th>Group</th><th class="num">Funds</th><th class="num">Avg MER %</th><th class="num">Avg yield %</th><th class="num">Avg 1-yr return %</th><th>Cheapest</th><th>Highest yield</th><th>Best 1-yr</th>
+        </tr></thead>
+        <tbody data-draw="t-groups"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="fund-compare">
+    <h2>Mutual fund vs ETF: SEI Growth 100 Fund, Class S (PCA427)</h2>
+    <p class="muted" style="margin-bottom: var(--gap-md); max-width: 75ch">A comparison of an advisor-sold all-equity mutual fund with two all-equity ETFs. SEI Growth 100 is managed by SEI Investments Canada. It's a fund of SEI funds holding almost entirely stocks across Canada, the US and international markets, which puts it in the same all-equity category as XEQT and VEQT. All returns below are after fees.</p>
+    <div class="card tablewrap" style="margin-bottom: var(--gap-md)">
+      <table>
+        <thead><tr>
+          <th>Fund</th><th>Name</th><th>Type</th><th class="num">MER %</th><th class="num">Yearly fee on C$10,000</th><th class="num">Yearly fee on C$100,000</th><th class="num">1-yr %</th><th class="num">3-yr % a year</th><th class="num">5-yr % a year</th><th>Returns to</th>
+        </tr></thead>
+        <tbody data-draw="t-fund"></tbody>
+      </table>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <h3>Annualized return by period (%)</h3>
+        <div class="chart" data-draw="c-fund-ret"></div>
+      </div>
+      <div class="card">
+        <h3>Yearly fee on C$10,000 and C$100,000</h3>
+        <div class="chart" data-draw="c-fund-fee"></div>
+      </div>
+      <div class="card">
+        <h3>SEI Growth 100 asset mix (%)</h3>
+        <div class="chart" data-draw="c-fund-mix"></div>
+      </div>
+    </div>
+    <div class="card analysis" style="margin-top: var(--gap-md); max-width: none">
+      <p>So far this fund has kept slightly ahead of XEQT and VEQT over 1 and 3 years even after its fee, while over 5 years all three are about level. The returns run to different dates (Nov 30 for the mutual fund, Dec 11 for XEQT and VEQT), so small gaps are partly timing. The bigger difference is cost: its MER is roughly eight to nine times theirs, so it has to beat them by that margin every year just to keep up, and that gap compounds. Class S is typically sold through an advisor, so part of the fee pays for advice, which some investors value. For those who don't use the advice, XEQT or VEQT hold a very similar stock mix for a fraction of the cost. Anyone thinking of switching should first check for redemption or short-term trading fees and, outside a registered account, the tax on any gains. SEI also offers lower-fee classes of this fund for fee-based accounts.</p>
+    </div>
+  </section>
+
+  <section id="ranking">
+    <h2>Performance ranking: all ETFs on this page</h2>
+    <p class="muted" style="margin-bottom: var(--gap-sm)">Ranked by 1-year total return (price change plus distributions). Each fund's return was captured on its own as-of date; dates before November are shown in a lighter color, so funds close together in the ranking may swap places on a same-day comparison. Past returns don't predict future ones.</p>
+    <p style="margin-bottom: var(--gap-sm)">Top performer: <b data-draw="r-top">—</b>. Bottom: <b data-draw="r-bottom">—</b>.</p>
+    <div class="card tablewrap" style="max-height: 520px; overflow-y: auto">
+      <table>
+        <thead><tr>
+          <th class="num">Rank</th><th>Ticker</th><th>Name</th><th>Group</th><th class="num">1-yr %</th><th class="num">Rank in group</th><th class="num">MER %</th><th>As of</th>
+        </tr></thead>
+        <tbody data-draw="t-ranks"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="recommendations">
+    <h2>Which to consider, by investor profile</h2>
+    <p class="muted" style="margin-bottom: var(--gap-md)">These are general ideas, not personal advice: the right pick depends on your timeline, how much of a drop you can stomach, and the account (TFSA, RRSP or taxable). They favour low fees and broad diversification over last year's winners.</p>
+    <div class="grid3">
+      <div class="card"><h3>Long-term growth (10+ years)</h3><p><b>XEQT</b> or <b>VEQT</b> (ZEQT is a near-twin). One fund owns thousands of stocks worldwide, rebalances itself and costs about 0.2% a year. Expect drops of 30% or more in a bad year. XEQT is a bit cheaper and leans more to the US; VEQT holds more international.</p></div>
+      <div class="card"><h3>Balanced growth (5 to 10 years)</h3><p><b>XGRO</b> or <b>VGRO</b>. About 80% stocks and 20% bonds, so declines are milder than all-equity funds while most of the growth remains. Same low fee and automatic rebalancing.</p></div>
+      <div class="card"><h3>Conservative or nearer goal (under 5 years)</h3><p><b>XBAL</b> or <b>VBAL</b> (about 60/40) for steadier growth. For money needed within a year or two, <b>CASH</b> or <b>ZMMK</b> pay short-term interest with almost no price swings, though their yields fall when the Bank of Canada cuts rates.</p></div>
+      <div class="card"><h3>Income</h3><p>A core of <b>VDY</b> or <b>XEI</b> for Canadian dividends, paired with <b>ZAG</b> or <b>ZCS</b> for bond income. Keep covered-call funds like <b>ZWB</b> or <b>HMAX</b> to a smaller slice: the big yields come with higher fees and capped upside, and they're concentrated in Canadian financials.</p></div>
+      <div class="card"><h3>Lowest cost, build it yourself</h3><p>Combine <b>VCN</b> or <b>XIC</b> (Canada), <b>VFV</b> or <b>XUS</b> (US), <b>XEF</b> (international) and <b>ZAG</b> (bonds) for a blended fee near 0.1%. The trade-off is rebalancing yourself once or twice a year.</p></div>
+      <div class="card"><h3>Be careful chasing the ranking</h3><p>The top of the ranking is mostly energy, bank and dividend funds after a strong year for those sectors, and energy and banks already fell in November. Sector funds charge several times more than broad index funds. If you want one, keep it a small tilt next to a diversified core.</p></div>
+    </div>
+    <p class="disclaimer" style="margin-top: var(--gap-md)"><strong>Not financial advice.</strong> These suggestions don't account for your finances, taxes or goals. Read each fund's facts sheet, and consider a licensed advisor before investing.</p>
+  </section>
+
+  <section id="detail">
+    <h2>Group detail</h2>
+    <div class="bar-row">
+      <select id="group-select" aria-label="ETF group">
+        <option value="All-in-one portfolios" selected>All-in-one portfolios</option>
+        <option value="Canadian equity">Canadian equity</option>
+        <option value="US equity">US equity</option>
+        <option value="International &amp; emerging">International &amp; emerging</option>
+        <option value="Bonds">Bonds</option>
+        <option value="Cash &amp; money market">Cash &amp; money market</option>
+        <option value="Canadian dividend &amp; low volatility">Canadian dividend &amp; low volatility</option>
+        <option value="Covered call &amp; high income">Covered call &amp; high income</option>
+        <option value="Sector">Sector</option>
+        <option value="">All groups</option>
+      </select>
+      <span class="muted" data-draw="g-count">—</span>
+    </div>
+
+    <div class="card" style="display:flex; flex-direction:column; gap: var(--gap-md)">
+      <div class="analysis" data-group="All-in-one portfolios"><p>One-ticket portfolios that hold thousands of stocks (and bonds, for the growth and balanced versions) and rebalance themselves. XEQT, VEQT and ZEQT are all equity; XGRO and VGRO are about 80% stocks and 20% bonds; XBAL and VBAL are about 60/40. Fees are within a few hundredths of a percent of each other, so the real decision is the stock and bond mix that fits your timeline. XEQT leans more toward the US, while VEQT holds more international and emerging markets.</p></div>
+      <div class="analysis" data-group="Canadian equity" hidden><p>Broad TSX index funds are among the cheapest ETFs anywhere. XIC, ZCN and VCN hold more than 200 Canadian stocks for a few basis points a year. XIU holds only the 60 largest and costs more, but it is the most heavily traded, which matters to active traders more than to buy-and-hold investors. HXT is a corporate-class fund that reinvests dividends instead of paying them, which can defer tax in a non-registered account. The TSX is heavy in banks, energy and materials, so these funds rise and fall with those sectors.</p></div>
+      <div class="analysis" data-group="US equity" hidden><p>VFV, ZSP and XUS all track the S&amp;P 500, so pick on fee and convenience rather than provider. VUN owns the whole US market, including small and mid-sized companies. XSP and XQQ hedge the US dollar back to Canadian dollars, so their returns differ from unhedged funds whenever the loonie moves. XQQ tracks the Nasdaq-100, which is concentrated in large technology stocks and costs more. The 1-year returns here were captured on different dates; VFV's is the most recent and isn't directly comparable to the others.</p></div>
+      <div class="analysis" data-group="International &amp; emerging" hidden><p>XEF, ZEA and VIU cover developed markets outside North America, mainly Europe, Japan and Australia. XEC and ZEM add emerging markets such as China, India and Taiwan, with higher growth potential and bigger swings. XAW bundles the US, developed and emerging markets into one fund for investors who hold Canada separately. These funds pay more income than US funds and spread risk beyond the US, which dominates most global indexes.</p></div>
+      <div class="analysis" data-group="Bonds" hidden><p>Aggregate bond funds (ZAG, XBB, VAB) hold the whole Canadian investment-grade bond market. Their yields are well above their recent price returns, which have been roughly flat as rates moved. Short-term funds (XSB, ZCS) swing less when rates change, and ZCS's corporate bonds pay more income for a bit more credit risk. In a portfolio, bonds are the stabilizer rather than the return engine.</p></div>
+      <div class="analysis" data-group="Cash &amp; money market" hidden><p>High-interest savings and money market ETFs hold cash at short-term rates with almost no price movement. Their yields track the Bank of Canada's policy rate, so they fall when the bank cuts. November saw money leave this group for stocks. Use them for money you need soon, not for long-term growth.</p></div>
+      <div class="analysis" data-group="Canadian dividend &amp; low volatility" hidden><p>Dividend funds lean on banks, insurers, pipelines and utilities, so they overlap heavily with each other and with the TSX itself. They have had a strong year as financials rallied. XDIV screens for dividend quality and charges less than XDV. ZLB aims for lower volatility rather than yield, and it lagged in a rising market, which is what it is built to do. A higher yield isn't extra return: it is the same total return paid out more as income.</p></div>
+      <div class="analysis" data-group="Covered call &amp; high income" hidden><p>These funds sell call options on their holdings to raise cash, so their yields are high, but they give up some upside when markets rally hard. Fees are several times those of plain index funds. HMAX writes calls on more of its portfolio for a very high yield, which caps growth further. Compare ZWB with ZEB in the Sector group (same banks, no options) to see the trade-off.</p></div>
+      <div class="analysis" data-group="Sector" hidden><p>Single-sector funds are concentrated bets. ZEB (equal-weight Big Six banks) and XEG (energy) posted big 12-month gains, but both fell in November while utilities and gold rose. Sector funds cost several times more than broad index funds and work better as small tilts than as core holdings.</p></div>
+      <div class="analysis" data-group="" hidden><p>Every fund tracked on this page. Click a column heading to sort.</p></div>
+
+      <p class="summary" id="g-summary">Cheapest: <b data-draw="g-cheap">—</b>. Highest yield: <b data-draw="g-yield">—</b>. Best 1-year return: <b data-draw="g-best">—</b>.</p>
+
+      <div>
+        <h3>1-year total return (%)</h3>
+        <div class="chart" data-draw="c-group"></div>
+        <p class="muted">Returns are measured to each fund's as-of date in the table below.</p>
+      </div>
+
+      <div class="tablewrap">
+        <table>
+          <thead><tr>
+            <th class="sortable" data-sort="ticker">Ticker</th>
+            <th class="sortable" data-sort="name">Name</th>
+            <th class="sortable" data-sort="group">Group</th>
+            <th class="sortable" data-sort="provider">Provider</th>
+            <th class="sortable num" data-sort="mer_pct">MER %</th>
+            <th class="sortable num" data-sort="aum_cad_bn">AUM C$B</th>
+            <th class="sortable num" data-sort="yield_pct">Yield %</th>
+            <th class="sortable num" data-sort="return_1y_pct">1-yr %</th>
+            <th class="sortable num" data-sort="price_cad">Price C$</th>
+            <th class="sortable" data-sort="as_of">As of</th>
+          </tr></thead>
+          <tbody data-draw="t-etfs"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <p class="disclaimer"><strong>Not financial advice.</strong> This page is for general information only. Check each fund's facts sheet before investing, and consider talking to a licensed advisor about your own situation.</p>
+    <details style="margin-top: var(--gap-md)">
+      <summary>About the data</summary>
+      <ul>
+        <li>Fund figures (MER, AUM, trailing yield, 1-year total return, price) come from stockanalysis.com fund pages, captured on the date shown for each fund. Because the dates differ, compare 1-year returns within a group with care.</li>
+        <li>AUM is in Canadian dollars. A blank yield means the fund pays no regular distribution (HXT is corporate class) or none was shown.</li>
+        <li>November flows and sector moves come from CIBC ETF flow data reported by Wealth Professional on Dec 4, 2026.</li>
+        <li>Mutual fund figures come from Fund Library; XEQT and VEQT comparison returns from wowa.ca.</li>
+        <li>Groups are this page's own grouping of similar funds, not an official classification.</li>
+        <li>The data is checked for updates three times a day (9 AM, 1 PM and 8 PM Pacific).</li>
+      </ul>
+    </details>
+  </section>
+</div>
+</main>
+<script src="assets/d3.min.js"></script>
+<script src="assets/dash.js"></script>
+<script src="assets/etf.js"></script>
+</body>
+</html>

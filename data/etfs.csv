@@ -1,0 +1,47 @@
+ticker,name,group,provider,mer_pct,aum_cad_bn,yield_pct,return_1y_pct,price_cad,as_of
+XEQT,iShares Core Equity ETF Portfolio,All-in-one portfolios,iShares,0.19,23.91,1.63,11.45,44.21,2026-11-30
+VEQT,Vanguard All-Equity ETF Portfolio,All-in-one portfolios,Vanguard,0.22,17.71,1.24,15.52,61.45,2026-10-26
+ZEQT,BMO All-Equity ETF,All-in-one portfolios,BMO,0.21,1.15,1.24,19.23,23.81,2026-10-09
+VGRO,Vanguard Growth ETF Portfolio,All-in-one portfolios,Vanguard,0.22,10.95,1.77,12.81,47.19,2026-10-22
+XGRO,iShares Core Growth ETF Portfolio,All-in-one portfolios,iShares,0.21,5.29,1.90,14.67,39.01,2026-10-09
+VBAL,Vanguard Balanced ETF Portfolio,All-in-one portfolios,Vanguard,0.22,6.01,2.14,9.87,39.50,2026-10-16
+XBAL,iShares Core Balanced ETF Portfolio,All-in-one portfolios,iShares,0.20,3.45,2.22,11.16,35.56,2026-09-15
+XIC,iShares Core S&P/TSX Capped Composite Index ETF,Canadian equity,iShares,0.06,34.86,1.99,19.12,56.69,2026-10-05
+XIU,iShares S&P/TSX 60 Index ETF,Canadian equity,iShares,0.18,23.18,2.15,18.83,52.83,2026-10-05
+ZCN,BMO S&P/TSX Capped Composite Index ETF,Canadian equity,BMO,0.06,18.64,1.98,22.00,48.60,2026-10-21
+VCN,Vanguard FTSE Canada All Cap Index ETF,Canadian equity,Vanguard,0.05,18.05,2.01,22.58,73.17,2026-10-22
+HXT,Global X S&P/TSX 60 Index Corporate Class ETF,Canadian equity,Global X,0.08,5.71,,21.72,97.29,2026-10-16
+VFV,Vanguard S&P 500 Index ETF,US equity,Vanguard,0.08,35.95,0.88,9.10,183.20,2026-11-26
+ZSP,BMO S&P 500 Index ETF,US equity,BMO,0.09,25.25,0.77,14.24,117.84,2026-10-26
+VUN,Vanguard U.S. Total Market Index ETF,US equity,Vanguard,0.16,20.49,0.77,15.67,143.75,2026-10-16
+XSP,iShares Core S&P 500 Index ETF (CAD-Hedged),US equity,iShares,0.09,16.44,1.12,13.41,76.76,2026-10-16
+XUS,iShares Core S&P 500 Index ETF,US equity,iShares,0.09,13.83,1.08,19.37,68.57,2026-10-05
+XQQ,iShares NASDAQ 100 Index ETF (CAD-Hedged),US equity,iShares,0.39,5.82,0.22,13.53,71.05,2026-10-26
+XEF,iShares Core MSCI EAFE IMI Index ETF,International & emerging,iShares,0.22,24.06,2.38,12.04,50.70,2026-10-26
+ZEA,BMO MSCI EAFE Index ETF,International & emerging,BMO,0.25,13.76,1.94,14.91,31.41,2026-10-09
+VIU,Vanguard FTSE Developed All Cap ex North America Index ETF,International & emerging,Vanguard,0.21,11.45,2.25,16.94,48.80,2026-10-21
+XEC,iShares Core MSCI Emerging Markets IMI Index ETF,International & emerging,iShares,0.28,4.72,1.65,17.79,42.55,2026-10-21
+XAW,iShares Core MSCI All Country World ex Canada Index ETF,International & emerging,iShares,0.22,4.62,1.22,13.53,58.07,2026-10-26
+ZEM,BMO MSCI Emerging Markets Index ETF,International & emerging,BMO,0.27,3.59,1.93,15.83,31.15,2026-10-22
+ZAG,BMO Aggregate Bond Index ETF,Bonds,BMO,0.09,13.55,3.43,0.66,13.54,2026-11-20
+XBB,iShares Core Canadian Universe Bond Index ETF,Bonds,iShares,0.10,10.93,3.52,-1.09,27.45,2026-10-21
+VAB,Vanguard Canadian Aggregate Bond Index ETF,Bonds,Vanguard,0.08,7.66,3.44,-1.17,22.40,2026-10-21
+ZCS,BMO Short Corporate Bond Index ETF,Bonds,BMO,0.11,5.31,4.05,1.31,13.79,2026-10-21
+XSB,iShares Core Canadian Short Term Bond Index ETF,Bonds,iShares,0.10,4.56,3.11,0.59,26.56,2026-10-21
+ZMMK,BMO Money Market Fund,Cash & money market,BMO,0.13,6.24,2.37,2.39,49.92,2026-10-26
+CASH,Global X High Interest Savings ETF,Cash & money market,Global X,0.11,6.22,2.02,2.10,50.04,2026-12-11
+VDY,Vanguard FTSE Canadian High Dividend Yield Index ETF,Canadian dividend & low volatility,Vanguard,0.22,9.33,3.00,40.03,78.58,2026-10-26
+XDIV,iShares Core MSCI Canadian Quality Dividend Index ETF,Canadian dividend & low volatility,iShares,0.12,6.21,3.14,36.65,45.59,2026-10-02
+ZLB,BMO Low Volatility Canadian Equity ETF,Canadian dividend & low volatility,BMO,0.39,6.11,1.83,11.14,61.37,2026-10-26
+XEI,iShares S&P/TSX Composite High Dividend Index ETF,Canadian dividend & low volatility,iShares,0.22,4.35,3.40,34.12,40.36,2026-10-16
+XDV,iShares Canadian Select Dividend Index ETF,Canadian dividend & low volatility,iShares,0.55,2.69,3.31,33.06,48.61,2026-11-17
+ZWB,BMO Covered Call Canadian Banks ETF,Covered call & high income,BMO,0.72,4.38,5.58,38.27,29.55,2026-10-14
+HMAX,Hamilton Canadian Financials Yield Maximizer ETF,Covered call & high income,Hamilton,0.65,2.65,11.29,26.84,17.76,2026-11-13
+ZWC,BMO Canadian High Dividend Covered Call ETF,Covered call & high income,BMO,0.92,2.42,6.01,19.03,22.20,2026-10-05
+ZWU,BMO Covered Call Utilities ETF,Covered call & high income,BMO,0.71,2.22,7.29,8.84,11.53,2026-12-01
+ZEB,BMO Equal Weight Banks Index ETF,Sector,BMO,0.28,6.91,2.34,46.26,75.02,2026-10-22
+XGD,iShares S&P/TSX Global Gold Index ETF,Sector,iShares,0.61,4.19,0.76,13.00,55.34,2026-10-16
+XEG,iShares S&P/TSX Capped Energy Index ETF,Sector,iShares,0.60,2.49,2.37,56.30,28.24,2026-10-07
+XUT,iShares S&P/TSX Capped Utilities Index ETF,Sector,iShares,0.61,0.92,3.27,10.89,34.24,2026-10-02
+XIT,iShares S&P/TSX Capped Information Technology Index ETF,Sector,iShares,0.61,0.82,,2.54,84.69,2026-10-20
+ZRE,BMO Equal Weight REITs Index ETF,Sector,BMO,0.61,0.59,4.59,10.10,22.75,2026-12-04
