@@ -2,10 +2,18 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Canadian ETF tracker · inasal.vip</title>
 <meta name="description" content="A tracker of popular Canadian ETFs: fees, returns, yields, monthly fund flows and grades, refreshed three times a day.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<link rel="icon" type="image/svg+xml" href="/assets/inasal-animated.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#EC7A22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Inasal ETFs">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root {
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -22,7 +30,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); }
-main { max-width: 1200px; margin: 0 auto; padding: 32px 20px 60px; }
+main { max-width: 1200px; margin: 0 auto; padding: max(32px, env(safe-area-inset-top)) 20px 60px; }
 .etf { font-family: var(--font-sans); color: var(--fg); display: flex; flex-direction: column; gap: var(--gap-xl); }
 .etf h1 { font-family: var(--font-serif); font-weight: 400; font-size: var(--fs-title); margin: 0; }
 .etf h2 { font-size: var(--fs-heading); font-weight: 600; margin: 0 0 var(--gap-sm); }
@@ -60,6 +68,8 @@ main { max-width: 1200px; margin: 0 auto; padding: 32px 20px 60px; }
 .etf .pick p + p { margin-top: var(--gap-xs); }
 .etf .disclaimer { border-left: 3px solid var(--warn); padding-left: var(--pad-md); }
 .dash-skeleton { opacity: .4; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand img { border-radius: 18px; flex: none; }
 footer { margin-top: 48px; font-family: var(--font-sans); }
 </style>
 </head>
@@ -67,7 +77,7 @@ footer { margin-top: 48px; font-family: var(--font-sans); }
 <main>
 <div class="etf">
   <header id="top">
-    <h1>Canadian ETF tracker</h1>
+    <div class="brand"><img src="/assets/inasal-animated.svg" alt="" width="72" height="72"><h1>Canadian ETF tracker</h1></div>
     <p class="lede">Canadian ETFs took in C$<b data-draw="lede-nov" class="dash-skeleton">—</b> billion of new money in November and C$<b data-draw="lede-ytd" class="dash-skeleton">—</b> billion so far in 2026. <span data-draw="lede-cat" class="dash-skeleton">—</span> funds drew the most, and <b data-draw="lede-etf" class="dash-skeleton">—</b> was the single biggest winner.</p>
     <p class="muted" style="margin-top: var(--gap-xs)">Fund data snapshot from late Sep to mid Dec 2026; each fund shows its own as-of date. Flows from CIBC data reported Dec 4, 2026. Data last refreshed: <span id="updated-at">—</span>.</p>
   </header>
