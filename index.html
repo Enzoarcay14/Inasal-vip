@@ -68,8 +68,6 @@ main { max-width: 1200px; margin: 0 auto; padding: max(32px, env(safe-area-inset
 .etf .pick p + p { margin-top: var(--gap-xs); }
 .etf .disclaimer { border-left: 3px solid var(--warn); padding-left: var(--pad-md); }
 .dash-skeleton { opacity: .4; }
-.brand { display: flex; align-items: center; gap: 14px; }
-.brand img { border-radius: 18px; flex: none; }
 footer { margin-top: 48px; font-family: var(--font-sans); }
 </style>
 </head>
@@ -77,7 +75,7 @@ footer { margin-top: 48px; font-family: var(--font-sans); }
 <main>
 <div class="etf">
   <header id="top">
-    <div class="brand"><img src="/assets/inasal-animated.svg" alt="" width="72" height="72"><h1>Canadian ETF tracker</h1></div>
+    <h1>Canadian ETF tracker</h1>
     <p class="lede">Canadian ETFs took in C$<b data-draw="lede-nov" class="dash-skeleton">—</b> billion of new money in November and C$<b data-draw="lede-ytd" class="dash-skeleton">—</b> billion so far in 2026. <span data-draw="lede-cat" class="dash-skeleton">—</span> funds drew the most, and <b data-draw="lede-etf" class="dash-skeleton">—</b> was the single biggest winner.</p>
     <p class="muted" style="margin-top: var(--gap-xs)">Fund data snapshot from late Sep to mid Dec 2026; each fund shows its own as-of date. Flows from CIBC data reported Dec 4, 2026. Data last refreshed: <span id="updated-at">—</span>.</p>
   </header>
