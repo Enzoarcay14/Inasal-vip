@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Canadian ETF tracker · inasal.vip</title>
-<meta name="description" content="A tracker of popular Canadian ETFs: fees, returns, yields, monthly fund flows and grades, refreshed three times a day.">
+<meta name="description" content="A tracker of popular Canadian ETFs: fees, returns, yields, monthly fund flows and grades, refreshed three times a day, with a month-to-date update every day at 5 PM Pacific.">
 <link rel="icon" type="image/svg+xml" href="/assets/inasal-animated.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -114,6 +114,35 @@ footer { margin-top: 48px; font-family: var(--font-sans); }
     <div class="card kpi"><span class="muted">Net inflows, 2026 to Nov 30</span><span class="v">C$<span data-draw="k-ytd" class="dash-skeleton">—</span>B</span><span class="muted">Year to date</span></div>
     <div class="card kpi"><span class="muted">ETFs listed in Canada</span><span class="v" data-draw="k-funds">—</span><span class="muted">From <span data-draw="k-prov">—</span> providers</span></div>
     <div class="card kpi"><span class="muted">New ETFs launched in 2026</span><span class="v" data-draw="k-new">—</span><span class="muted">To Nov 30</span></div>
+  </section>
+
+  <section id="month-to-date">
+    <h2><span data-draw="mtd-month">This month</span> so far</h2>
+    <p class="muted" style="margin-bottom: var(--gap-md)" data-draw="mtd-range">Price change since the end of last month.</p>
+    <div class="kpis" style="margin-bottom: var(--gap-md)">
+      <div class="card kpi"><span class="muted">Median ETF, month to date</span><span class="v" data-draw="mtd-median">—</span><span class="muted" data-draw="mtd-updown">—</span></div>
+      <div class="card kpi"><span class="muted">Best so far</span><span class="v" data-draw="mtd-best">—</span><span class="muted" data-draw="mtd-best-name">—</span></div>
+      <div class="card kpi"><span class="muted">Worst so far</span><span class="v" data-draw="mtd-worst">—</span><span class="muted" data-draw="mtd-worst-name">—</span></div>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <h3>Average by group (price change, %)</h3>
+        <div class="chart" data-draw="c-mtd-groups"></div>
+      </div>
+      <div class="card">
+        <h3>Top 5 (price change, %)</h3>
+        <div class="chart" data-draw="c-mtd-top"></div>
+      </div>
+      <div class="card">
+        <h3>Bottom 5 (price change, %)</h3>
+        <div class="chart" data-draw="c-mtd-bottom"></div>
+      </div>
+    </div>
+    <details style="margin-top: var(--gap-sm)">
+      <summary>All ETFs, month to date</summary>
+      <p>Closing price change from the last close of last month to each fund's latest close. Distributions are not included, so funds that pay out during the month look slightly worse than their total return. Faded bars (here and in the top and bottom 5) are funds whose latest price is more than 3 days older than the newest one here, so they cover a shorter stretch of the month.</p>
+      <div class="chart" data-draw="c-mtd-all" style="margin-top: var(--gap-sm)"></div>
+    </details>
   </section>
 
   <section id="update">
@@ -277,6 +306,7 @@ footer { margin-top: 48px; font-family: var(--font-sans); }
         <li>Mutual fund figures come from Fund Library; XEQT and VEQT comparison returns from wowa.ca.</li>
         <li>Groups are this page's own grouping of similar funds, not an official classification.</li>
         <li>The data is checked for updates three times a day (9 AM, 1 PM and 8 PM Pacific).</li>
+        <li>The month-to-date section is updated every day at 5 PM Pacific from daily closing prices on 6ix.com. Each fund shows its own latest close date (hover a bar).</li>
       </ul>
     </details>
   </section>

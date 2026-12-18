@@ -1,7 +1,7 @@
 // Minimal stand-in for the dashboard runtime: loads the CSVs in /data,
 // runs derived tables (calc) and redraws elements marked with data-draw.
 window.dash = (function () {
-  const SOURCES = ['etfs', 'flows', 'moves', 'summary', 'fund_compare', 'sei_allocation'];
+  const SOURCES = ['etfs', 'flows', 'moves', 'summary', 'fund_compare', 'sei_allocation', 'mtd'];
   const store = {};
   const calcs = [];
   const draws = {};
