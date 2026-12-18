@@ -371,3 +371,64 @@ document.addEventListener('DOMContentLoaded', function () {
     th.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
   });
 });
+
+// Month-to-date section (data/mtd.csv, refreshed daily at 5 PM Pacific).
+(function () {
+  const E = window.ETF;
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const pct = (v) => (v > 0 ? '+' : '') + E.f2(v) + '%';
+  const day = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1].slice(0, 3)} ${d}`; };
+  const color = (r) => (r.value < 0 ? NEG : 'var(--ok)');
+  const STALE_DAYS = 3;
+
+  function rows() {
+    const d = dash.data('mtd');
+    if (d.status !== 'ok') return { status: d.status, list: [] };
+    const list = d.data.filter((r) => r.mtd_pct !== '' && r.latest_date).map((r) => ({
+      ticker: r.ticker, name: r.name, group: r.group, base: r.base_date, latest: r.latest_date, value: +r.mtd_pct,
+    }));
+    const newest = list.reduce((a, r) => (r.latest > a ? r.latest : a), '');
+    const nt = Date.parse(newest);
+    list.forEach((r) => { r.stale = (nt - Date.parse(r.latest)) / 864e5 > STALE_DAYS; });
+    return { status: 'ok', list, newest };
+  }
+  const txt = (el, f) => { const r = rows(); E.status(el, 'mtd'); el.textContent = r.status === 'ok' && r.list.length ? f(r) : '—'; };
+  const tip = (r) => `${r.ticker} – ${r.name}: ${pct(r.value)} (${day(r.base)} to ${day(r.latest)})`;
+  const sorted = (r) => r.list.slice().sort((a, b) => b.value - a.value);
+
+  dash.draw('mtd-month', (el) => txt(el, (r) => MONTHS[+r.newest.slice(5, 7) - 1]));
+  dash.draw('mtd-range', (el) => txt(el, (r) => {
+    const fresh = r.list.filter((x) => x.latest === r.newest).length;
+    return `Closing price change from ${day(r.list[0].base)} to the latest close: ${fresh} of ${r.list.length} funds are priced through ${day(r.newest)}; the rest through an earlier day this month (see each fund's date). Price only, distributions not included.`;
+  }));
+  dash.draw('mtd-median', (el) => txt(el, (r) => pct(d3.median(r.list, (x) => x.value))));
+  dash.draw('mtd-updown', (el) => txt(el, (r) => `${r.list.filter((x) => x.value > 0).length} up, ${r.list.filter((x) => x.value < 0).length} down of ${r.list.length}`));
+  dash.draw('mtd-best', (el) => txt(el, (r) => pct(sorted(r)[0].value)));
+  dash.draw('mtd-best-name', (el) => txt(el, (r) => { const x = sorted(r)[0]; return `${x.ticker}, through ${day(x.latest)}`; }));
+  dash.draw('mtd-worst', (el) => txt(el, (r) => pct(sorted(r).at(-1).value)));
+  dash.draw('mtd-worst-name', (el) => txt(el, (r) => { const x = sorted(r).at(-1); return `${x.ticker}, through ${day(x.latest)}`; }));
+
+  dash.draw('c-mtd-groups', (el) => {
+    const r = rows();
+    const g = d3.rollups(r.list, (v) => d3.mean(v, (x) => x.value), (x) => x.group)
+      .map(([label, value]) => ({ label, value: Math.round(value * 100) / 100 })).sort((a, b) => b.value - a.value);
+    E.hbar(el, g, { status: r.status, fmt: pct, color, aria: 'Bar chart of average month-to-date price change by ETF group',
+      tip: (x) => `${x.label}: ${pct(x.value)} average` });
+  });
+  const list = (el, pick) => {
+    const r = rows();
+    const v = pick(sorted(r)).map((x) => ({ ...x, label: x.ticker }));
+    E.hbar(el, v, { status: r.status, fmt: pct, color, tip, aria: 'Bar chart of month-to-date price change by ETF' });
+    // Fade funds whose latest close is older than the rest.
+    d3.select(el).selectAll('svg > g:last-of-type > g').style('opacity', (x) => (x && x.stale ? 0.45 : 1));
+  };
+  dash.draw('c-mtd-top', (el) => list(el, (s) => s.slice(0, 5)));
+  dash.draw('c-mtd-bottom', (el) => list(el, (s) => s.slice(-5).reverse()));
+  dash.draw('c-mtd-all', (el) => {
+    list(el, (s) => s);
+  });
+  // The full chart is drawn while its <details> is closed (zero width); redraw when it opens.
+  document.addEventListener('toggle', (ev) => {
+    if (ev.target.querySelector && ev.target.querySelector('[data-draw="c-mtd-all"]') && ev.target.open) dash.draw('c-mtd-all');
+  }, true);
+})();
