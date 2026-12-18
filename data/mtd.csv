@@ -1,47 +1,47 @@
 ticker,name,group,base_date,base_close,latest_date,latest_close,mtd_pct
 XEQT,iShares Core Equity ETF Portfolio,All-in-one portfolios,2026-11-30,44.21,2026-12-15,42.58,-3.69
-VEQT,Vanguard All-Equity ETF Portfolio,All-in-one portfolios,2026-11-30,60.18,2026-12-16,58.48,-2.82
-ZEQT,BMO All-Equity ETF,All-in-one portfolios,2026-11-30,22.89,2026-12-16,22.01,-3.84
-VGRO,Vanguard Growth ETF Portfolio,All-in-one portfolios,2026-11-30,46.50,2026-12-16,45.52,-2.11
-XGRO,iShares Core Growth ETF Portfolio,All-in-one portfolios,2026-11-30,38.15,2026-12-16,36.94,-3.17
-VBAL,Vanguard Balanced ETF Portfolio,All-in-one portfolios,2026-11-30,38.93,2026-12-16,38.38,-1.41
-XBAL,iShares Core Balanced ETF Portfolio,All-in-one portfolios,2026-11-30,35.32,2026-12-16,34.78,-1.53
+VEQT,Vanguard All-Equity ETF Portfolio,All-in-one portfolios,2026-11-30,60.18,2026-12-17,59.63,-0.91
+ZEQT,BMO All-Equity ETF,All-in-one portfolios,2026-11-30,22.89,2026-12-17,22.47,-1.83
+VGRO,Vanguard Growth ETF Portfolio,All-in-one portfolios,2026-11-30,46.50,2026-12-17,46.18,-0.69
+XGRO,iShares Core Growth ETF Portfolio,All-in-one portfolios,2026-11-30,38.15,2026-12-17,37.54,-1.60
+VBAL,Vanguard Balanced ETF Portfolio,All-in-one portfolios,2026-11-30,38.93,2026-12-17,38.75,-0.46
+XBAL,iShares Core Balanced ETF Portfolio,All-in-one portfolios,2026-11-30,35.32,2026-12-17,35.12,-0.57
 XIC,iShares Core S&P/TSX Capped Composite Index ETF,Canadian equity,2026-11-30,55.85,2026-12-09,57.13,2.29
 XIU,iShares S&P/TSX 60 Index ETF,Canadian equity,2026-11-30,52.20,2026-12-07,52.74,1.03
-ZCN,BMO S&P/TSX Capped Composite Index ETF,Canadian equity,2026-11-30,46.88,2026-12-16,45.99,-1.90
-VCN,Vanguard FTSE Canada All Cap Index ETF,Canadian equity,2026-11-30,70.97,2026-12-16,69.67,-1.83
+ZCN,BMO S&P/TSX Capped Composite Index ETF,Canadian equity,2026-11-30,46.88,2026-12-17,46.40,-1.02
+VCN,Vanguard FTSE Canada All Cap Index ETF,Canadian equity,2026-11-30,70.97,2026-12-17,70.31,-0.93
 HXT,Global X S&P/TSX 60 Index Corporate Class ETF,Canadian equity,2026-11-30,94.26,2026-12-09,96.16,2.02
-VFV,Vanguard S&P 500 Index ETF,US equity,2026-11-30,186.20,2026-12-16,179.25,-3.73
-ZSP,BMO S&P 500 Index ETF,US equity,2026-11-30,115.00,2026-12-16,110.71,-3.73
-VUN,Vanguard U.S. Total Market Index ETF,US equity,2026-11-30,140.27,2026-12-16,135.33,-3.52
-XSP,iShares Core S&P 500 Index ETF (CAD-Hedged),US equity,2026-11-30,73.42,2026-12-16,69.61,-5.19
+VFV,Vanguard S&P 500 Index ETF,US equity,2026-11-30,186.20,2026-12-17,184.65,-0.83
+ZSP,BMO S&P 500 Index ETF,US equity,2026-11-30,115.00,2026-12-17,113.72,-1.11
+VUN,Vanguard U.S. Total Market Index ETF,US equity,2026-11-30,140.27,2026-12-17,138.84,-1.02
+XSP,iShares Core S&P 500 Index ETF (CAD-Hedged),US equity,2026-11-30,73.42,2026-12-17,71.89,-2.08
 XUS,iShares Core S&P 500 Index ETF,US equity,2026-11-30,65.00,2026-12-08,64.07,-1.43
-XQQ,iShares NASDAQ 100 Index ETF (CAD-Hedged),US equity,2026-11-30,65.48,2026-12-16,63.41,-3.16
+XQQ,iShares NASDAQ 100 Index ETF (CAD-Hedged),US equity,2026-11-30,65.48,2026-12-17,66.29,1.24
 XEF,iShares Core MSCI EAFE IMI Index ETF,International & emerging,2026-11-30,50.37,2026-12-09,51.02,1.29
 ZEA,BMO MSCI EAFE Index ETF,International & emerging,2026-11-30,30.59,2026-12-08,30.82,0.75
-VIU,Vanguard FTSE Developed All Cap ex North America Index ETF,International & emerging,2026-11-30,47.59,2026-12-16,46.35,-2.61
+VIU,Vanguard FTSE Developed All Cap ex North America Index ETF,International & emerging,2026-11-30,47.59,2026-12-17,47.11,-1.01
 XEC,iShares Core MSCI Emerging Markets IMI Index ETF,International & emerging,2026-11-30,40.60,2026-12-16,39.20,-3.45
-XAW,iShares Core MSCI All Country World ex Canada Index ETF,International & emerging,2026-11-30,57.62,2026-12-16,55.05,-4.46
+XAW,iShares Core MSCI All Country World ex Canada Index ETF,International & emerging,2026-11-30,57.62,2026-12-17,56.46,-2.01
 ZEM,BMO MSCI Emerging Markets Index ETF,International & emerging,2026-11-30,31.03,2026-12-08,29.99,-3.35
 ZAG,BMO Aggregate Bond Index ETF,Bonds,2026-11-30,13.51,2026-12-11,13.63,0.89
-XBB,iShares Core Canadian Universe Bond Index ETF,Bonds,2026-11-30,27.63,2026-12-16,27.86,0.83
-VAB,Vanguard Canadian Aggregate Bond Index ETF,Bonds,2026-11-30,22.59,2026-12-16,22.70,0.49
-ZCS,BMO Short Corporate Bond Index ETF,Bonds,2026-11-30,13.76,2026-12-16,13.84,0.58
-XSB,iShares Core Canadian Short Term Bond Index ETF,Bonds,2026-11-30,26.59,2026-12-16,26.77,0.68
-ZMMK,BMO Money Market Fund,Cash & money market,2026-11-30,49.83,2026-12-16,49.88,0.10
-CASH,Global X High Interest Savings ETF,Cash & money market,2026-11-30,50.01,2026-12-16,50.05,0.08
+XBB,iShares Core Canadian Universe Bond Index ETF,Bonds,2026-11-30,27.63,2026-12-17,27.69,0.22
+VAB,Vanguard Canadian Aggregate Bond Index ETF,Bonds,2026-11-30,22.59,2026-12-17,22.57,-0.09
+ZCS,BMO Short Corporate Bond Index ETF,Bonds,2026-11-30,13.76,2026-12-17,13.82,0.44
+XSB,iShares Core Canadian Short Term Bond Index ETF,Bonds,2026-11-30,26.59,2026-12-17,26.70,0.41
+ZMMK,BMO Money Market Fund,Cash & money market,2026-11-30,49.83,2026-12-17,49.89,0.12
+CASH,Global X High Interest Savings ETF,Cash & money market,2026-11-30,50.01,2026-12-17,50.05,0.08
 VDY,Vanguard FTSE Canadian High Dividend Yield Index ETF,Canadian dividend & low volatility,2026-11-30,74.87,2026-12-11,72.94,-2.58
 XDIV,iShares Core MSCI Canadian Quality Dividend Index ETF,Canadian dividend & low volatility,2026-11-30,45.80,2026-12-11,44.78,-2.23
-ZLB,BMO Low Volatility Canadian Equity ETF,Canadian dividend & low volatility,2026-11-30,63.08,2026-12-16,62.61,-0.75
+ZLB,BMO Low Volatility Canadian Equity ETF,Canadian dividend & low volatility,2026-11-30,63.08,2026-12-17,62.66,-0.67
 XEI,iShares S&P/TSX Composite High Dividend Index ETF,Canadian dividend & low volatility,2026-11-30,39.94,2026-12-10,40.07,0.33
-XDV,iShares Canadian Select Dividend Index ETF,Canadian dividend & low volatility,2026-11-30,47.51,2026-12-16,45.70,-3.81
+XDV,iShares Canadian Select Dividend Index ETF,Canadian dividend & low volatility,2026-11-30,47.51,2026-12-17,45.91,-3.37
 ZWB,BMO Covered Call Canadian Banks ETF,Covered call & high income,2026-11-30,28.42,2026-12-08,28.73,1.09
-HMAX,Hamilton Canadian Financials Yield Maximizer ETF,Covered call & high income,2026-11-30,16.70,2026-12-16,16.01,-4.13
+HMAX,Hamilton Canadian Financials Yield Maximizer ETF,Covered call & high income,2026-11-30,16.70,2026-12-17,16.11,-3.53
 ZWC,BMO Canadian High Dividend Covered Call ETF,Covered call & high income,2026-11-30,22.20,2026-12-09,22.51,1.40
-ZWU,BMO Covered Call Utilities ETF,Covered call & high income,2026-11-30,11.52,2026-12-16,11.52,0.00
-ZEB,BMO Equal Weight Banks Index ETF,Sector,2026-11-30,70.59,2026-12-16,67.36,-4.58
+ZWU,BMO Covered Call Utilities ETF,Covered call & high income,2026-11-30,11.52,2026-12-17,11.61,0.78
+ZEB,BMO Equal Weight Banks Index ETF,Sector,2026-11-30,70.59,2026-12-17,67.85,-3.88
 XGD,iShares S&P/TSX Global Gold Index ETF,Sector,2026-11-30,50.34,2026-12-11,51.32,1.95
 XEG,iShares S&P/TSX Capped Energy Index ETF,Sector,2026-11-30,27.47,2026-12-08,27.91,1.60
-XUT,iShares S&P/TSX Capped Utilities Index ETF,Sector,2026-11-30,38.71,2026-12-16,39.72,2.61
-XIT,iShares S&P/TSX Capped Information Technology Index ETF,Sector,2026-11-30,75.98,2026-12-16,79.88,5.13
+XUT,iShares S&P/TSX Capped Utilities Index ETF,Sector,2026-11-30,38.71,2026-12-17,39.66,2.45
+XIT,iShares S&P/TSX Capped Information Technology Index ETF,Sector,2026-11-30,75.98,2026-12-17,80.87,6.44
 ZRE,BMO Equal Weight REITs Index ETF,Sector,2026-11-30,22.35,2026-12-09,22.44,0.40
